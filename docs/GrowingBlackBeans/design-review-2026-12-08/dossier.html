@@ -153,7 +153,7 @@ here changes how the alpha plays; the instrument build waits for phase 4's runs 
   <p>A prototype is a <b>measurement, not a commitment</b>: a switch, off by default, its rules frozen first. Two kinds: a throwaway <b>spike</b> to test a bound, a <b>candidate</b> to keep.</p>
  </div>
  <div class="st" style="--c:var(--ink)"><span class="n">5</span><h3>Instruments built</h3>
-  <p><b>a186-gbb5</b>: the alpha plus five measure-only switches (memory on a clock, upload bytes, the GPU threads' own CPU time, VulkanWorker in the sampler, your flash counter 1211). <b>Six readers</b>, all tested.</p>
+  <p><b>a186-gbb5</b>: the alpha plus five measure-only switches (memory on a clock, upload bytes, the GPU threads' own CPU time, VulkanWorker in the sampler, waveydude’s flash counter 1211). <b>Six readers</b>, all tested.</p>
  </div>
 </div>
 <div class="kpis">
@@ -440,7 +440,7 @@ not installed: it waits for phase 4's runs to finish.</p>
 <h3 class="sub">a186-gbb5 (01.219.931), layer by layer</h3>
 <div class="layers">
  <div class="ly" style="--c:var(--mute)"><b>The alpha T186</b><span>tree <code>b61e7cd9…</code>, its 643 patches, untouched</span></div>
- <div class="ly" style="--c:var(--smooth)"><b>+ 1211, your flash counter</b><span>unchanged, as in a186-gbb2: <code>EDEN_UP_FLASH_COUNT=1</code></span></div>
+ <div class="ly" style="--c:var(--smooth)"><b>+ 1211, waveydude’s flash counter</b><span>unchanged, as in a186-gbb2: <code>EDEN_UP_FLASH_COUNT=1</code></span></div>
  <div class="ly" style="--c:var(--speed)"><b>+ 1310, our core instruments</b><span>three loop ticks (front, back, VulkanWorker), an upload count in <code>BufferCache::UploadMemory</code>, a clocked memory map beside the alpha's two map triggers</span></div>
  <div class="ly" style="--c:var(--speed)"><b>+ three port files</b><span><code>eden_thread_cpu_tick</code> (performance.cpp), <code>eden_heap_page_map</code> (a read-only walk of the heap's per-page live bytes), VulkanWorker appended to the sampler's thread list</span></div>
  <div class="ly" style="--c:var(--ok)"><b>+ the alpha's store id, forced</b><span>the id's own inputs hash to the alpha code's (<code>0f221957…</code>, as gbb2 and gbb4 computed), so ws2 loads honestly; no translation input changed</span></div>
