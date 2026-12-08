@@ -1,0 +1,159 @@
+diff --git a/headless/heap_arenas.inc b/headless/heap_arenas.inc
+index 65d526a..9e9b3be 100644
+--- a/headless/heap_arenas.inc
++++ b/headless/heap_arenas.inc
+@@ -817,6 +817,54 @@ void eden_heap_page_usage(size_t *free_pages, size_t *idle_arenas, size_t *live)
+   *live = total > 0 ? (size_t)total : 0;
+ }
+ 
++/* GrowingBlackBeans, a186-gbb5 (8 Dec 2026; register row S1, phase 6 gap 8). The heap's committed 2 MiB
++ * pages by how full they are, from the same per-page live bytes as eden_heap_page_usage (always kept):
++ * empty, under 5%, 5-25%, 25-50%, 50-90%, 90% and over, each as pages and the MiB live in them, for an
++ * arena's pages and the rest. A page a few small blocks keep is "pinned": the heap can't give it back.
++ * Read-only, no lock, no allocation; printed by EDEN_UP_MEM_MAP_EVERY_S (vk_texture_cache.cpp). */
++void eden_heap_page_map(char *out, size_t room) {
++  static const long edges[5] = {(long)EDEN_HEAP_ARENA_SIZE / 20, (long)EDEN_HEAP_ARENA_SIZE / 4,
++                                (long)EDEN_HEAP_ARENA_SIZE / 2, (long)EDEN_HEAP_ARENA_SIZE / 10 * 9, 0};
++  unsigned long long pages[2][6] = {{0}}, live[2][6] = {{0}};
++  if (atomic_load_explicit(&ps5_heap_state, memory_order_acquire) == 2) {
++    const uintptr_t base = (uintptr_t)ps5_heap_base;
++    const unsigned used = atomic_load_explicit(&eden_heap_pieces_used, memory_order_acquire);
++    for (unsigned piece = 0; piece < used && piece < EDEN_HEAP_PIECES; ++piece) {
++      if (atomic_load_explicit(&eden_heap_piece_state[piece], memory_order_relaxed) != 0)
++        continue;
++      const uintptr_t start = base + ((uintptr_t)piece << EDEN_HEAP_PIECE_SHIFT);
++      const uintptr_t end = start + EDEN_HEAP_PIECE_SIZE;
++      for (uintptr_t page = (start + EDEN_HEAP_ARENA_SIZE - 1u) & ~(uintptr_t)(EDEN_HEAP_ARENA_SIZE - 1u);
++           page + EDEN_HEAP_ARENA_SIZE <= end; page += EDEN_HEAP_ARENA_SIZE) {
++        const uintptr_t slot = eden_heap_slot((const void *)page);
++        if (slot >= EDEN_HEAP_SLOTS)
++          continue;
++        const long bytes = atomic_load_explicit(&eden_page_live[slot], memory_order_relaxed);
++        const int arena = atomic_load_explicit(&eden_heap_slots[slot], memory_order_relaxed) != NULL;
++        int bin = 0;
++        if (bytes > 0) {
++          bin = 1;
++          while (bin < 5 && bytes >= edges[bin - 1])
++            ++bin;
++        }
++        ++pages[arena][bin];
++        live[arena][bin] += bytes > 0 ? (unsigned long long)bytes : 0;
++      }
++    }
++  }
++  static const char *const names[6] = {"empty", "lt5", "5_25", "25_50", "50_90", "ge90"};
++  size_t at = 0;
++  for (int arena = 0; arena < 2 && at < room; ++arena) {
++    int n = snprintf(out + at, room - at, "%s%s", arena ? "; arena pages" : "space pages", "");
++    at += n > 0 ? (size_t)n : 0;
++    for (int bin = 0; bin < 6 && at < room; ++bin) {
++      n = snprintf(out + at, room - at, " %s=%llu/%llu", names[bin], pages[arena][bin], live[arena][bin] >> 20);
++      at += n > 0 ? (size_t)n : 0;
++    }
++  }
++  if (room) out[room - 1] = 0;
++}
++
+ /* ---- the heap's own spaces ---- */
+ 
+ enum { EDEN_HEAP_MALLOC, EDEN_HEAP_CALLOC, EDEN_HEAP_ALIGNED };
+diff --git a/headless/mkw_native_sample.inc b/headless/mkw_native_sample.inc
+index 49cb6fd..7125055 100644
+--- a/headless/mkw_native_sample.inc
++++ b/headless/mkw_native_sample.inc
+@@ -8,7 +8,7 @@
+ // console/eglantine-tools/sample-report.py with the build's llvm-pie.elf).
+ //
+ // Windows start in two ways:
+-// - EDEN_SAMPLE_THREADS=GPUBack,GPU (names from kWorkerNames). Unset or empty: no planned windows,
++// - EDEN_SAMPLE_THREADS=GPUBack,GPU,VulkanWorker (names from kWorkerNames). Unset or empty: no planned windows,
+ //   as before. EDEN_SAMPLE_START_S (default 90) counts from the first GPU or GPUBack thread, so from
+ //   the game's boot; EDEN_SAMPLE_COUNT is the samples per window (default 6000, about 30 s);
+ //   EDEN_SAMPLE_ROUNDS (default 2): each listed thread gets one window per round, in turn.
+@@ -51,9 +51,12 @@ inline std::array<Sample, 8192> samples{};  // 6 MiB, a little less than the 163
+ inline std::atomic<unsigned long long> sample_count{}, state{};
+ inline uintptr_t stack_low{}, stack_high{};
+ struct Worker { std::atomic<pthread_t> thread{}; uintptr_t low{}, high{}; };
+-// 0-5 CPUCore_N, 6 GPU (the split's front), 7 GPUBack (the split's back).
++// 0-5 CPUCore_N, 6 GPU (the split's front), 7 GPUBack (the split's back), 8 VulkanWorker (the thread
++// that records the back's command chunks into Vulkan command buffers; added for a186-gbb5, 8 Dec 2026,
++// register row F5: appended so the indices above keep their meaning for logs/mkw-profile-arm.txt).
+ constexpr const char* kWorkerNames[] = {"CPUCore_0", "CPUCore_1", "CPUCore_2", "CPUCore_3",
+-                                        "CPUCore_4", "CPUCore_5", "GPU",       "GPUBack"};
++                                        "CPUCore_4", "CPUCore_5", "GPU",       "GPUBack",
++                                        "VulkanWorker"};
+ constexpr unsigned kWorkerCount = sizeof(kWorkerNames) / sizeof(kWorkerNames[0]);
+ inline std::array<Worker, kWorkerCount> workers{};
+ // The worker being sampled; kWorkerCount: none, and the handler ignores the signal.
+diff --git a/headless/performance.cpp b/headless/performance.cpp
+index d4272b7..846474e 100644
+--- a/headless/performance.cpp
++++ b/headless/performance.cpp
+@@ -690,6 +690,38 @@ void ReportOwnThread(const char* name) {
+     last_mono = mono;
+ }
+ 
++// GrowingBlackBeans, a186-gbb5 (8 Dec 2026; register rows F3 and F5, phase 6 gap 1).
++// EDEN_UP_GPU_THREAD_CPU=1 (exactly "1"; unset or anything else: off, one test of a static): the
++// GPU threads' own CPU time, which ReportOwnThread prints only for the presenting thread. A thread
++// can read only its own CPU clock on this firmware, so each of the three loops that matter calls
++// this (the front "GPU" in gpu_thread.cpp, "GPUBack" in GpuSplit::BackLoop, "VulkanWorker" in
++// Scheduler::WorkerThread), and the calling thread prints at most every 5 s on stdout (heap.log):
++//   EDEN_UP_GPU_THREAD_CPU name=<thread> cpu_ms=<its CPU time> wall_ms=<since its last line> calls=<n>
++// cpu_ms is -1 when the firmware's own-clock check failed (EDEN_PERF_OWNER_CLOCK_CHECK). A thread
++// that waits a long time prints when it next runs, so wall_ms can be longer than 5 s. The first call
++// of each thread prints "on" once. On: one monotonic clock read per loop pass.
++extern "C" void eden_thread_cpu_tick(const char* name) {
++    static const bool on = [] {
++        const char* const value = std::getenv("EDEN_UP_GPU_THREAD_CPU");
++        return value != nullptr && value[0] == '1' && value[1] == '\0';
++    }();
++    if (!on) return;
++    thread_local long long last_cpu = 0, last_mono = 0, calls = 0;
++    ++calls;
++    const long long mono = ClockNs(CLOCK_MONOTONIC);
++    if (last_mono != 0 && mono - last_mono < 5'000'000'000LL) return;
++    const long long cpu = owner_cpu_clock_valid ? ClockNs(CLOCK_THREAD_CPUTIME_ID) : -1;
++    if (last_mono == 0)
++        std::printf("EDEN_UP_GPU_THREAD_CPU on: name=%s (every 5 s on this thread)\n", name);
++    else
++        std::printf("EDEN_UP_GPU_THREAD_CPU name=%s cpu_ms=%lld wall_ms=%lld calls=%lld\n", name,
++                    cpu < 0 || last_cpu < 0 ? -1LL : (cpu - last_cpu) / 1000000LL,
++                    (mono - last_mono) / 1000000LL, calls);
++    last_cpu = cpu;
++    last_mono = mono;
++    calls = 0;
++}
++
+ void SetSecondaryPlacement(bool enabled) {
+ #ifdef PS5_NATIVE
+     placement_secondary.store(enabled, std::memory_order_relaxed);
+diff --git a/headless/vulkan.cmake b/headless/vulkan.cmake
+index db6ee7c..31cdb9d 100644
+--- a/headless/vulkan.cmake
++++ b/headless/vulkan.cmake
+@@ -207,12 +207,24 @@ sirit_location=${eden_tid_sirit_location}
+ spirv_headers=${eden_tid_spirv}
+ driver=${EDEN_VULKAN_DRIVER}
+ " CONDITION $<COMPILE_LANGUAGE:CXX>)
++# GrowingBlackBeans, 16 Nov 2026, for the warm control arm only. With $EDEN_FORCE_TRANSLATION_ID set
++# at configure time the generator writes that id instead of the one it computes
++# (gen-translation-id.py --test-force-id, its own TEST ONLY flag), so a shader store prepared by another
++# build of this same code loads instead of being thrown away. Unset, this changes nothing and the id is
++# computed as before. The emulator's code is untouched either way: only the 32-hex constant in
++# translation_id.h differs. Never in a build that is shared - the generator says so itself.
++set(eden_tid_force "")
++if(DEFINED ENV{EDEN_FORCE_TRANSLATION_ID} AND NOT "$ENV{EDEN_FORCE_TRANSLATION_ID}" STREQUAL "")
++    set(eden_tid_force --test-force-id "$ENV{EDEN_FORCE_TRANSLATION_ID}")
++    message(STATUS "EDEN translation id FORCED to $ENV{EDEN_FORCE_TRANSLATION_ID} (test build)")
++endif()
+ add_custom_command(OUTPUT "${eden_tid_header}"
+     COMMAND python3 "${PORT_ROOT}/tools/gen-translation-id.py"
+         --source "${PROJECT_SOURCE_DIR}" --port-build "${PORT_BUILD_DIR}"
+         --context "${eden_tid_context}" --out "${eden_tid_header}"
+         --depfile "${PORT_BUILD_DIR}/translation_id.d"
+         --inventory "${PORT_BUILD_DIR}/translation_inputs.txt"
++        ${eden_tid_force}
+     DEPENDS "${PORT_ROOT}/tools/gen-translation-id.py" "${eden_tid_context}"
+     DEPFILE "${PORT_BUILD_DIR}/translation_id.d"
+     COMMENT "EDEN translation id (EDEN_UP_SHADER_PREP_SOURCE_STAMP)"
