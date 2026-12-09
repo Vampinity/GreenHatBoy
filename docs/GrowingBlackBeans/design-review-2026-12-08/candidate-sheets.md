@@ -5,7 +5,7 @@ Desk work for the prototyping discussion (8 Dec):
   refusal fit) is left out: it's batch RF in phase 4.
 - **Sizes:** from our sizing reads of 8 Dec, reads 1-5.
 - **Labels:** measured and inferred are labelled in each sheet.
-- **None of these is built.** gbb5's instruments (`patches/GrowingBlackBeans/a186-gbb5/README.md`) and batch IN
+- **None of these is built.** gbb5's instruments (`a186-gbb5.md`, beside this file) and batch IN
   (`BATCH-IN-RULES.draft.md`) come first where a sheet says so.
 
 **How every prototype is tested (unless its sheet says otherwise):**

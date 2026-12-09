@@ -1,8 +1,8 @@
 # The architecture register (8 Dec 2026)
 
-Refactor, rebuild or redesign candidates from the desk review (Part 3 of `dossier.html`, beside this file). Ranked stable, then fast, then smooth; within each by bound × evidence ÷ cost. **Built so far: measure-only instruments (a186-gbb5), nothing that changes play.** When prototypes start is ours to agree. Bounds come from our sizing reads of 8 Dec.
+Refactor, rebuild or redesign candidates from the desk review (Part 3 of `dossier.html`, beside this file). Ranked stable, then fast, then smooth; within each by bound × evidence ÷ cost. **Built so far: measure-only instruments (a186-gbb5), nothing that changes play.** When prototypes start is ours to agree. **The owner column is a proposal** until we've gone through it together. Bounds come from our sizing reads of 8 Dec.
 
-| # | Candidate | Class | Bound on the gain | Evidence | Existing work | Cost and risk | Owner |
+| # | Candidate | Class | Bound on the gain | Evidence | Existing work | Cost and risk | Proposed owner |
 |---|---|---|---|---|---|---|---|
 | S1 | Recover slack inside VMA blocks and the heap (placement by lifetime second) | rebuild | ~935 MiB held but unusable inside the holders 5 min after the black; at a refusal the pool itself has ~7 MiB free, all in pieces under 2 MiB (405 runs) | measured (182 controls; pool walk, 405 runs); **inside the blocks, measured 8 Dec** (VMA maps, 10 large ones, no warm control): 94% of the slack is in the buffer cache's 16 MiB pool, held open by ~30 MiB of 64 KiB buffers; packing it frees 120-664 MiB (median 300) | VMA 16 → 8 MiB in the control; VMA_TRIM no lead (3 v 3); BUDGET_FREE_PIECES parked; in-place pack =2 (W-20) built, never run | large; touches direct memory and VMA policy; load crash risk | Vampinity (memory); fragmentation open (was waveydude's) |
 | S2 | Keep no host copies of GPU-written images the CPU never reads | refactor | 326 MiB growth after the black (390 → 716) | measured (182) | stale targets measured (1,192 → 1,014 without) | small; picture risk if a readback is needed | Vampinity |

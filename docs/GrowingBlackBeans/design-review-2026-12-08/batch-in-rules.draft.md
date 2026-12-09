@@ -3,7 +3,7 @@
 DRAFT: not frozen. It freezes on our OK after the proof start (below), before start 2 and before any other folder
 is made. Kept beside the phase 4 rules because the batch kit reads them from here.
 
-**What this is.** Piece 4 of the instrument plan (8 Dec): a186-gbb5 (`patches/GrowingBlackBeans/a186-gbb5/README.md`, 01.219.931) carries four
+**What this is.** Piece 4 of the instrument plan (8 Dec): a186-gbb5 (`a186-gbb5.md`, beside this file, 01.219.931) carries four
 measure-only instruments and waveydude's flash counter, each off unless set. This batch turns each on alone against
 gbb5's own controls:
 - to check that turning it on doesn't move the seven numbers (its cost), as batch I1 did for the alpha's three;

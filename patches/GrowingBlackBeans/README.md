@@ -31,17 +31,3 @@ For the Eglantine submodule, applied after Vampinity's T120 series (`tools/eglan
 The headless (outer repo) side of 0922/0923 is `headless-0922-0923.diff` (pad.cpp, gpu_time_probe.inc).
 
 Dropped because T120 has them: 0899 (`EDEN_UP_SSBO_SIZE_CAP`), 0911 (`EDEN_UP_AHEAD_ALWAYS`), 0915 (NaN guard / invariant position), 0905/0906 (0482/0483). Parked: 0914 (our copy guard; superseded by `EDEN_UP_AHEAD_GUARD`).
-
-## On the alpha T186: a186-gbb5 (8 Dec 2026), measure-only instruments
-
-Folder `a186-gbb5/`: `1310-gbb-instruments.patch` (the Eglantine side, applied after the alpha's 643 patches and
-waveydude's 1211), `headless-a186-gbb5.diff` (the outer repo side) and its `README.md`. Every switch is off unless
-set and only measures. Built 8 Dec (01.219.931); **not yet run on a console** (its first run is batch IN, after
-phase 4's runs; rules draft in `docs/GrowingBlackBeans/design-review-2026-12-08/`).
-
-| Patch | Switch | What it does |
-|---|---|---|
-| 1310 | `EDEN_UP_MEM_MAP_EVERY_S=<s>`, `EDEN_UP_MEM_MAP_EVERY_MAX=<n>` | Every <s> s of census answers, one stderr line: VMA blocks/used/slack, the separate pools (buffers, sparse pages, trimmed images), the heap's 2 MiB pages by fill; the allocator's full map for the first <n> (default 12). Read by `eglog/memmap.py` and `vmamap.py` |
-| 1310 | `EDEN_UP_UPLOAD_BYTES=1` | Buffer upload bytes, calls and the largest call from guest memory, every 5 s (all paths pass `BufferCache::UploadMemory`). `eglog/uploads.py` |
-| 1310 + headless | `EDEN_UP_GPU_THREAD_CPU=1` | The front's, back's and VulkanWorker's own CPU time every 5 s, each read by the thread itself (heap.log). `eglog/threadcpu.py` |
-| headless | `EDEN_SAMPLE_THREADS=…,VulkanWorker` | VulkanWorker appended to the sampler's thread list (old indices unchanged). `eglog/samples.py` with this build's ELF |
