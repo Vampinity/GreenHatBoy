@@ -1,5 +1,9 @@
 # 6b: the two AV1 lines and the movies (runs 2723-2745, 9-10 Dec 2026)
 
+> **Base: OFF the control's base (MEASURING.md §1a).** Every start ran on T191bsqW (01.219.028, Dec 3 2026 20:18:17)
+> with the v4.0d play env (the control env + 7 play lines), not on the alpha T186 + the control env. The numbers hold for
+> that build only: this informs, but it can't close a roadmap item, settle a switch or count toward phase 4.
+
 Lane 6b asks whether the two AV1 decoder lines in the play env change how the game's movies play:
 `EDEN_NX2_AV1_THREADS=8` and `EDEN_NX2_AV1_FRAME_DELAY=4`.
 
