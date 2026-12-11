@@ -3,6 +3,11 @@
 *9 Dec 2026. Runs run2699-2703 (kit vk1), this PR. Verify starts only, nothing kept, so this is a correctness screen,
 not a speed result and not a verdict on the keep.*
 
+> **Base: OFF the control's base (MEASURING.md §1a).** Every start ran on T191bsqWk (01.219.028, Dec 9 2026 07:24:02:
+> T191bsqW plus the split counts) with the v4.0d play env (VS and VG also with the keep's own lines), not on the alpha
+> T186 + the control env. The numbers hold for that build only: this informs, but it can't close a roadmap item, settle
+> a switch or count toward phase 4.
+
 Follow-up to [uniform-keep-verify-2026-12-09.md](uniform-keep-verify-2026-12-09.md), where the verify counted 14,256
 mismatches but could not say which of its two kinds they were: (1) a kept bind whose bytes changed since the previous
 draw, or (2) a kept bind that this draw sends down the cached path instead of the streamed one.
