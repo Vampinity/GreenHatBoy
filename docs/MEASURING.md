@@ -30,6 +30,43 @@ all, so two envs that look identical are not. This is the kind of thing the cont
 **It has a baseline now:** eleven packed starts on T185/T186, with the exact scoring windows written
 out, in `runs/Vampinity/2026-11-15-t186-control-README.md`.
 
+## 1a. The base check (10 Dec 2026): a result counts only on the control's base
+
+**Every post-alpha roadmap result (phase 4 onwards), ours or anyone's, counts only if each of its starts ran on
+the control's base:** the alpha T186 eboot, and the control env changed by that test's own lines and nothing else.
+Firmware and console mode may differ (12.40 and docked are agreed); the build and the env may not.
+
+- **The base is the alpha T186 on every firmware.** 12.x included: no other build is the base on any firmware, and
+  T186W with `EDEN_UP_W_HEAP_RESERVE_FIX=1` is not the 12.x base (decided 10 Dec, answering point 2 of
+  Vampinity's review of PR #105). If T186 can't finish a route on a console, that console's starts don't count for
+  that route; the crash is itself a finding, and the fix goes through the roadmap as a test on the control like any
+  other.
+
+- **The build is told by its compile time, never by its version number.** Every T-build since the alpha prints
+  `01.219.028`; only the boot trace's time tells them apart. The alpha is `01.219.028 (Nov 14 2026 23:24:15)`.
+- **The env:** the alpha's `env.txt` plus the test's own lines. The one firmware exception is swap-ahead: 2048 on
+  13.x, 12288 (the alpha's own value) elsewhere. A play env (v4.0b, v4.0c, v4.0d…) is not the control.
+- **Checked by a tool, not by eye:** `tools/stk/base_check.py RUN… --alpha-env alpha-T186/PPSA98515/env.txt`.
+  It reads the build from the boot trace and the env from each run, takes the test's lines from `declared.json`
+  (or `--arm`), and says "control base", "control base + arm" or "OFF BASE" with the reasons. Exit 1 if any start
+  is off base.
+- **The test's own lines come from the batch's frozen rules**, never from a run's own `declared.json`, so no run can
+  declare itself onto the base. `base_check.py` takes them from `--arm` or from `--arm-map`, a run-by-run list that the
+  batch's tooling writes from the frozen rules (`after.py` does). A line a run declares that the rules don't give it
+  puts the run off base. (Vampinity's review of PR #105.)
+- **Earlier results are read the same way.** A result from before 10 Dec counts if its starts pass the check; if not,
+  it keeps its label. Batch D, for example: its counted starts ran on T186W with `EDEN_UP_W_HEAP_RESERVE_FIX=1` on, on
+  waveydude's 9.40 console, and they're labelled with that base (its 12.40 starts never counted). D's question is answered on the
+  control by DG (G not repeated there), and that's what the roadmap counts.
+- **A run off base isn't thrown away.** It is labelled "on <build + env>". It can inform, but it can't close a
+  roadmap item, settle a switch's verdict, or count toward a phase.
+- **Reviews check it first.** Before approving any PR whose result is meant for the roadmap, run the base check on
+  its runs and quote its last line in the review. No base check, no approval.
+
+Why (10 Dec): phase 4 kits run on a play build and play env (T191bsqW + v4.0d, seven lines from the control) were
+put on the phase 4 board, approved in review and counted on the roadmap, and nobody checked the base. The version
+number was the same as the alpha's, which is why it read as the control.
+
 ## 2. Controlled routes
 
 Not one route — **four scopes, each controlled**. They are not interchangeable: each answers a
