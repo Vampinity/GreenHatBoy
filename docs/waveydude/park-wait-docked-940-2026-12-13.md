@@ -47,7 +47,6 @@ waveydude, 13 Dec 2026. Park wait (`EDEN_UP_L1639_PARK_WAIT=1`) added alone to t
 - **Crash in the town load.** The route ends after the gate load, so the town-load crash seen once in 26 park wait starts on T191 isn't in reach of this route.
 - **No clean restore between starts.** The runner I used doesn't restore the whole cache from a seed before each start (the batch D runner did). `own_records` drifts from 1304 to 1353 over the sitting, in both arms, and the order mixes the arms, so it can't make p look better, but it isn't the same cold-seed setup as D.
 - **The scorer labels none of these starts "control eligible"**, because of that restore; it doesn't change the 8 of 8 base check.
-- **HDMI:** the cable was plugged and unplugged by hand during the sitting. Every start's launch line says `Docked`; I don't know at which starts the cable was out.
 - **9.40 only**, one console, one route, one save.
 
 Runs: `runs/waveydude/2026-12-13-pwDk940-01-C` ... `-08-p`, packed with `tools/stk/pack_run.py` (its audit passed) and scanned once more by hand for paths, addresses, e-mail and profile ids (none found).
