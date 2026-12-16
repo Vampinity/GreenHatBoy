@@ -43,7 +43,7 @@ write-up is the 27th.
 | L4P (2 Dec) | 6 lane 4 partner units (9 lines) | all quiet (2 lines never exercised) | lowest p 0.040 | L4P, #58 | same |
 | L6 (3 Dec) | kernel resource cap | quiet; never exercised on the route | lowest p 0.27 | L6, #59 | same |
 | DG (3-4 Dec) | D's guest-write wait (G), from the clean seed | **not repeated here**; the waits it shortens were rarely made | load p 0.61 | DG, #63 | same |
-| I1 (4 Dec) | three log-only instruments, added | pair probe no cost; list-wait stats and GPU pass timing cost fps | about -0.6 and -0.7 fps | I1, #64 | same |
+| I1 (4 Dec) | three log-only instruments, added | pair probe no cost seen; list-wait stats and GPU pass timing cost fps | about -0.6 and -0.7 fps | I1, #64 | same |
 | 9B (4 Dec) | 38 quiet same-store lines out together; TRUST_COPY alone | both quiet on the six, **but** the report thread's stall found after the black | about 215 ms frame per window | 9B, #80 | same |
 | RT (5 Dec) | memory report thread, out alone | **moved (confirmed)** | window worst 214.8-223.7 v 93.0-96.1 ms, p 0.0020 | RT, #88 | same |
 | L5 (7 Dec) | lane 5's m mix (6) and r mix (5), against a store control s | m **moved** on 5 of 7; r **moved** a little; s quiet | m: every one at p 0.0020; r: walk about -0.3 fps (p 0.0061) | L5, #90 | T186 + control env, own stores (before base_check) |
@@ -60,14 +60,14 @@ write-up is the 27th.
 
 ## 3. Lines that carry something (keep on)
 
-Each of these moved when taken out (or added). All stay on in the control. The play settings change only through
+Most of these moved when taken out (or added), and most stay on in the control: park wait and the fit are not in it, 6a had no arm, and the holds did not settle. The play settings change only through
 Vampinity.
 
 - **Speed**
   - **Thread placement** (`PS5_PIN`, `PS5_PLACE`): about **1.3-1.4 fps** on the field walk. L4 -1.3, L4B -1.4, L4S
     17.7 v 19.0 (#54, #55).
-  - **The JIT set**: about **1.1 fps** (L7, #52). Of that, **the direct page table (`JIT_TABLE`) carries about 1.0 fps**
-    (L7W 18.10 v 19.09, #57).
+  - **The JIT set**: about **1.1 fps** (L7, #52). Of that, **the direct page table (with page reuse, which taking it out also stops) carries about 1.0 fps**
+    (`JIT_TABLE`; L7W 18.10 v 19.09, #57; the read can't pin down the table's own share).
   - **Docked, the 25 quiet memory lines together**: **-0.43 fps** with them out (9C, #95). No family carries it alone
     (9CF). JIT and kernel carries the CPU side: **+2.4 ms guest CPU a frame** (p 0.0007, reported, not tested).
 - **Memory at the black**
@@ -142,8 +142,7 @@ alone (9CF). Together those 25 do carry the 0.43 fps above.
   shaders (317 starts). **The firmware question** goes to a 12.40 console, which is Vampinity's (our shader read, 13
   Dec).
 - **Batch IN** (the a186-gbb5 instruments) moves to **phase 6** (13 Dec).
-- **Batch D, the waits**, was Vampinity's (T186 with swap-ahead 13.x on 12.40, and T186W; #63). Our DG on the control did
-  not repeat G.
+- **Batch D, the waits**, was waveydude's run on the 9.40 (#53). Our DG (#63) on the control did not repeat G.
 - **Lane 7:** 17 lines accepted on their old verdicts. 7 picture lines went to 6a and 1 line (`WAIT_RECLAIM`) to the
   waits probe (lane 7's decisions, 25 Nov).
 - **Long play** questions go to lane 6c and phase 6: the kernel resource cap, the no-upload store, and wear (about
@@ -159,7 +158,7 @@ alone (9CF). Together those 25 do carry the 0.43 fps above.
 ## 6. The last four batches (14-15 Dec)
 
 The rule is the same for all four: two-sided permutation, moved at p < 0.01. PX, PP and MV are 4 arm starts against 12 of
-the store control s (smallest p about 0.0011). RF is 8 against 8.
+the store control s (smallest p about 0.0005, 1 in 1,820). RF is 8 against 8.
 
 **PX: 5v, the upscale network (5 lines) out on store `mx-v`, against s. 16 starts, Mon 14.** 6a has no arm.
 - Rule (`BATCH-PX-RULES.md`, frozen 14 Dec 12:03 UTC): "**Moved:** p < 0.01 on any of the seven, or a crash in the arm
