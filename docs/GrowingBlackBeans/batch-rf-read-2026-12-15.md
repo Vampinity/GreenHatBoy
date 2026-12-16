@@ -7,8 +7,8 @@ this is memory moved, not only retries.
 **So:** by the frozen rules the RF row closes "gains, on a186-gbb4". It goes to Vampinity as a v2 candidate with these
 runs and this read. Before any change to play: docked play, and a check that T213/T215 carry the same v2.
 
-**Batch:** RF, rules `batch-rf-rules/BATCH-RF-RULES.md` (`c113136e4712`, frozen 15 Dec before any start). 16 starts in
-one sitting on the runner (Vampinity's PR 38 at 31ace18), 18:45-~21:40 on 15 Dec, in the order
+**Batch:** RF, rules `batch-rf-rules/BATCH-RF-RULES.md` (`c113136e4712`, frozen 15 Dec 23:34 UTC, before any start). 16 starts in
+one sitting on the runner (Vampinity's PR 38 at 31ace18), 18:45-~21:40 on 15 Dec (UTC-5, so 23:45-~02:40 UTC, after the freeze), in the order
 `C f f C f C C f | C f f C f C C f`. f adds `EDEN_UP_PACK_REFUSAL_FIT=1` and `EDEN_UP_PACK_SPARE_BLOCKS=2` (one unit).
 **Where:** a186-gbb4 (01.219.930: the alpha T186's source plus waveydude's port of W-40, PR #44, off unless set), base PS5
 13.60, handheld 1x, warm field route (`field-to-past-field.txt`, c4fada64155f). Both sides restored the same title-built
