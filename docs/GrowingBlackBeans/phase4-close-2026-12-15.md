@@ -1,7 +1,7 @@
 # Phase 4 close-out: the verdicts (15 Dec 2026)
 
 GrowingBlackBeans, for review. Every batch here has its rules, runs and read in `docs/GrowingBlackBeans/` and
-`runs/GrowingBlackBeans/`; PR numbers are this repo's.
+`runs/GrowingBlackBeans/`; PR numbers are this repo's. Times are local (UTC-5) unless marked UTC.
 
 **A few words used below.** *The control*: the alpha T186 eboot with the control env. *A line*: one switch in that
 env. *Out*: the line taken out of the control for a test. *The black*: the fade to black at the gate load on the field
@@ -55,7 +55,7 @@ write-up is the 27th.
 | MX proofs (13-14 Dec) | 6a: ten picture lines out, store `mx-a` | **no arm**: the GPU is lost, 2 of 2 proof starts | VK_ERROR_DEVICE_LOST at eboot+0xb9e55 (GPUBack), 83-84 s in | run160-mx-a-proof (docked), run161-mx-a-proof2 (handheld); `BATCH-PX-RULES.md` amendment; not a frozen read | T186 + control env on `mx-a` |
 | PX (14-15 Dec) | 5v, the upscale network (5 lines) out, store `mx-v` | quiet; picture the same (by hand) | lowest p 0.239 (refusals) | PX, #116 (approved) | control's base (base_check 16 of 16; capture 2 of 2) |
 | MV (14 Dec) | 6b, the two AV1 movie lines out, store `mx-b`, opening movie | **moved, small**; kept as a pair | movie 2 decodes 59.79-59.84 v 59.89-59.92 fps, 22-34 v 13-18 late (both p 0.0005): about 10 frames of 9,240 | MV, #116 (approved) | control's base (base_check 16 of 16) |
-| PP (15 Dec) | 5p, the pointer lines (3) out, store `mx-p`, gate route | quiet; picture the same (by hand) | lowest p 0.032 (room at the black, +50-100 MiB out) | PP, #117 | control's base (base_check 16 of 16; capture 2 of 2) |
+| PP (15 Dec) | 5p, the pointer lines (3) out, store `mx-p`, gate route | quiet; picture the same (by hand) | lowest p 0.032 (room at the black, about +130 MiB out on average) | PP, #117 | control's base (base_check 16 of 16; capture 2 of 2) |
 | RF (15 Dec) | waveydude's refusal fit + 2 spares (W-40 v2), added, on a186-gbb4 and its store `rf` | **moved better** on refusals; six quiet | refusals 0-0 v 5-21, p 0.0002; failed images 0 v 0-7 | RF, #118 | control's base with a186-gbb4 allowed (base_check 16 of 16) |
 
 ## 3. Lines that carry something (keep on)
@@ -127,7 +127,7 @@ and **1 not repeated** (the guest-write wait, DG). The quiet ones by batch:
 
 Also quiet, but not counted in those 68: **5v, the upscale network's 5 lines** together, picture the same (PX, #116).
 **5p, the 3 pointer lines** together, on the gate route, picture the same; room at the black was the nearest (p 0.032,
-+50-100 MiB with the 128 MiB pool out) (PP, #117). Both stay on as mixes; #118 adds their rows (and 6b's, 6a's and the refusal fit's: 22 in all). **TEX_SHARE**, added (PT), stays off. **The 25 memory lines docked**, each family
+about 130 MiB more on average with the 128 MiB pool out) (PP, #117). Both stay on as mixes; #118 adds their rows (and 6b's, 6a's and the refusal fit's: 22 in all). **TEX_SHARE**, added (PT), stays off. **The 25 memory lines docked**, each family
 alone (9CF). Together those 25 do carry the 0.43 fps above.
 
 **9B's check of the quiet set:** 37 of the 38 same-store quiet lines are quiet even with all of them out at once. The
@@ -179,7 +179,7 @@ walk on this route.
 - "A gate stop in p" means it "changes what's on screen".
 - Result: **quiet on the numbers** (base_check 16 of 16, all 12 s starts count;
   all 16 script done, no crash, no gate stop). No refusals on either side. The nearest is room at the black: p 1,853-1,983
-  MiB v s 1,618-1,946 (p 0.032), about 50-100 MiB more with the 128 MiB pool out. Not a move by the rule; the one to
+  MiB v s 1,618-1,946 (p 0.032), about 130 MiB more on average (1,931 against 1,798) with the 128 MiB pool out. Not a move by the rule; the one to
   watch if 5p is ever split. Load 9.9-10.6 v 9.3-11.5 s (p 0.40); worst after the black 918-963 v 912-1,313 ms (p 0.20).
 - Picture check (the minimap first, `cap-pp`, Tue 12:42-13:04): **same** (base_check 2 of 2; the town minimap's arrow
   drawn in p; matched frames compression-level; sharpness 15.32 v 15.18). "Quiet in the mix (PP), picture unchanged on
