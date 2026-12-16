@@ -3,7 +3,7 @@
 **Found:** 5p is **quiet** on all six numbers. With its three lines out (`EDEN_NX2_TABLE_POOL_MIB=128`,
 `EDEN_NX2_PAIRED_POINTERS=1`, `EDEN_NX2_NATIVE_TABLES=1`), on its own store `mx-p`, nothing moved against the store
 control s on `l5-s`. No start crashed and none stopped at the gate. The nearest is room at the black (p 0.032): p's four
-sit at the top of s's range, about 50-100 MiB more with the 128 MiB pool out. Not a move by the rules; the number to
+sit at the top of s's range, about 130 MiB more on average with the 128 MiB pool out (1,931 against 1,798 MiB). Not a move by the rules; the number to
 watch if 5p is ever split line by line.
 
 **So:** 5p closes "quiet on the numbers in the mix (PP, gate route)". All three lines stay on: PP tests the control and
@@ -14,10 +14,10 @@ route, are drawn the same in both after the gate; matched frames differ only at 
 those frames were left out. It doesn't show the field minimap's arrow, which this route never steers by. The videos stay
 local.
 
-**Batch:** PP, rules `batch-pp-rules/BATCH-PP-RULES.md` (`21d219c14917`, frozen 15 Dec after the store proof and
+**Batch:** PP, rules `batch-pp-rules/BATCH-PP-RULES.md` (`21d219c14917`, frozen 15 Dec 11:47 UTC, after the store proof and
 before any start). 5p was never read in lane 5: both proof starts of its first store lost the minimap arrow on the field
 route, so PP moves to a route that doesn't steer. 16 starts in one sitting on the runner (Vampinity's PR 38 at 31ace18),
-07:24-10:02 on 15 Dec, in the order `s p s s s p s s | s s p s s s p s`.
+07:24-10:02 on 15 Dec (UTC-5, so 12:24-15:02 UTC, after the freeze), in the order `s p s s s p s s | s s p s s s p s`.
 **Where:** alpha T186, base PS5 13.60, handheld 1x, the gate route (`field-gate-5p.txt`, a7f504d527e2): from a save at
 the gate, the title, the load and the field check, then a blind push into the gate, the load and 300 s after it. No
 field walk, so walk fps is not a number here, and PP's numbers are never compared with field-route batches. Every start
