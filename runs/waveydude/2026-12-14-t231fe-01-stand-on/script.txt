@@ -1,0 +1,51 @@
+# Derived from field-to-past-field.txt (sha1 c4fada64155f): the same title, load and field-loaded wait, then either
+# STAND  = no input for 90 s after the field has loaded (the place card shows for ~5 s), or
+# WALK   = only the route's first steer leg (the walk from the save point toward the bridge, 11 points), then END.
+# Same save, same spot. Ask: Trinity, 13 Dec 2026 (EDEN_UP_FEEDBACK_EXACT on vs off, standing and walking, docked).
+# Crash repro route (13 Nov 2026): the owner's newest save, loaded in the field, walked by minimap steering
+# across the field to the gate, over the bridge and into the gate passage, where the load into the area past the
+# field starts (the load that crashed in both of the owner's play sessions of 13 Nov: session A at ~770 s of its video,
+# session B at ~1040 s). Then 300 s in the new area if the load is survived, then END.
+# Read: README.md next to this file. v2 (13 Nov, after the first start run1390, which walked into
+# the moat left of the bridge): new approach + ZL camera reset before the push. v3 (after run1393): approach on
+# x 896. v4 (after run1394-1396: v3 reached the load once in three, run1395, which crashed there; the other two
+# stuck on a stone ruin at ~900,773): around the ruin on the owner's line, then the last steer aims at the gate
+# itself. v1/v2/v3 are not shared (they missed the gate). v4 is this file.
+#
+# Save: the owner's own save (not shared; make your own, README). Always run with the save put back before each
+# start and EDEN_TEST_DISCARD_SAVE=1, so the real save is never written.
+# Its newest entry is the field autosave session B wrote at ~973 s of its video ("Saving..." on the dirt
+# path, minimap ~936,841). No later save in that session (checked frame by frame
+# up to the black at ~1040 s). The load list is newest first and the cursor starts on the newest, so the proven
+# "A on the newest save, A on Load" picks it with no cursor moves.
+#
+# Clock: seconds count from EDEN_GUEST_START. Lines after a WAIT, MAYBE or STEER count from the moment that line
+# was met (test_harness.h).
+# Stick: raw 0-255, 128 centre, y=0 is up on the stick = where the camera looks.
+#
+# LOOK grids (make-look.py):
+#   title    bottom line of the title menu, whichever item is lit           (proven, unchanged)
+#   load     the gold "Load" bar at the top of the load screen              (proven, unchanged)
+#   fieldmap NEW: the field minimap's left part (the two red roofs and the oval), 845 820 48 80 8x8,
+#            cut from session A at 612 s. Scores (min 80): 100 on every field frame of both sessions
+#            (A: 606-768 s, from the first frame after the load up to inside the gate passage; B: 930-1036 s),
+#            0 on the black of the load (A 770-800 s, B 1040-1050 s), 18-31 on village frames, -53 on the
+#            title, -4 on the load list. The player's marker never comes near this part of the map on this route.
+
+# --- Title: Continue is lit by default. The second A only plays if the load screen has not come 3 s after the first.
+0 WAIT 180 LOOK 403 848 194 42 24x3:0111010102010101010101010101010101010101010101013233454a4d43421c1e61343e622954453d5828513e444223092d372627231c1f0c221f1f0f140f1f0a211220181d291f
+1.5 A 150
+4.5 A 150
+1.0 WAIT 8 LOOK 400 0 200 75 16x4:3634333437373737393b3b3b3a3939394745454748484f494d554d4b49494b4b5d5c5e5e5d5e8091a78763636262626378787c7b7b7c817c7c827d7d7d7e7c7f
+# --- Load screen: A on the newest save (the field one), A on Load. A every 2 s until the screen goes, the rest is dropped.
+1.0 A 150
+3.0 A 150
+5.0 A 150
+7.0 A 150
+9.0 A 150
+0.5 WAIT 15 GONE 400 0 200 75 16x4:3634333437373737393b3b3b3a3939394745454748484f494d554d4b49494b4b5d5c5e5e5d5e8091a78763636262626378787c7b7b7c817c7c827d7d7d7e7c7f
+# --- Loading the field. No input. The hand session's in-game load of the same kind of save took ~25 s; 240 s for a
+# cold start (as d3). Met = the field minimap is on screen. A village minimap (wrong save) does not match: the
+# script then stops here (wait_timeout), which is the sign to pick another entry (README, "Tune").
+0 WAIT 240 LOOK 845 820 48 80 8x8:94958b8a848f9ea8929f96887a687ca893949a897b696da096acb2b1b1ae999692afadaeadaeb09581acacafb0aead967d9fb0b0aeafae9a7c63759095988b9d 80
+90 END
