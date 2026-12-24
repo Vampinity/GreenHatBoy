@@ -2,8 +2,6 @@
 
 Thank you for wanting to help. Here are the ways, easiest first.
 
-There is no public download yet. The ways below are mostly for people who already test.
-
 ## 1. Send a run log
 
 Runs from other consoles and firmwares help us most. No crash is needed. Open an [issue](https://github.com/Vampinity/GreenHatBoy/issues/new/choose) and pick **Send a run log**.
