@@ -35,7 +35,7 @@ You can play it, but it isn't perfect. Some places are slow, it doesn't hold 30 
 
 | Tested | Not tested |
 |---|---|
-| One base PS5 on firmware 12.40 | The PS5 Pro and other firmware, also the settings file for 13.x |
+| One base PS5 on firmware 12.40 | The PS5 Pro and other firmware like 13.x and 14.x, also the settings file for 13.x |
 | The field, the town gate and the market (one walk on this build, much more on earlier ones). A new game, up to the first steps out of the door (two tests of this build, played by a script) | Walking around the first village with this build, and most places beyond these |
 | Game version 1.1.1, as a .nup file | Other versions and file types. The app is made to refuse them |
 | The setup from start to end (once), going on with a setup that stopped halfway (once), and starting the game after it (three times) | Rest mode during the setup |

@@ -46,7 +46,7 @@ I measured these in one test with this build, after the setup. The first 15 seco
 - **Save often.** It can crash or freeze, for example when you leave the field. Before you leave it: save, press the touchpad and L1 together, close the app and start it again.
 - **Already have a save? Be careful with New Game.** It overwrites the game's automatic save. The game asks first, so say no if you want to keep it.
 
-It's only tested on one base PS5 on firmware 12.40. Starting a new game worked in both tests of this build, played by a script, up to the first steps out of the door. Walking around the first village isn't tested with this build. Most areas later in the game aren't tested at all. **[Everything to expect](docs/EXPECT.md)**
+It's only tested on one base PS5 on firmware 12.40, not on 13.x or 14.x. Starting a new game worked in both tests of this build, played by a script, up to the first steps out of the door. Walking around the first village isn't tested with this build. Most areas later in the game aren't tested at all. **[Everything to expect](docs/EXPECT.md)**
 
 ## The people who made this
 
@@ -76,7 +76,7 @@ That's me. I started it and I make the builds. I'm not a developer, I work with 
 
 I don't explain jailbreaking or how to get those files. I only tested version 1.1.1 as a .nup file. The app is made to refuse anything else, also an .nsp or .xci file, but I haven't tried one.
 
-**Is your PS5 on firmware 13.x, or is there already an EglantinePS5 on it?** First open "Firmware 13.x" or "Coming from the alpha" further down.
+**Is your PS5 on firmware 13.x or 14.x, or is there already an EglantinePS5 on it?** First open "Firmware 13.x and 14.x" or "Coming from the alpha" further down.
 
 1. On a USB drive (exFAT), make a folder called `eglantine` with three folders in it: `keys`, `firmware` and `roms`. Put `prod.keys` in `keys`, the unpacked firmware files (.nca) in `firmware` and your game in `roms`.
 2. Unzip the download. Put the `PPSA98515` folder from it into the `homebrew` folder on the same drive (make it if it isn't there). Eject the drive.
@@ -123,11 +123,15 @@ I haven't tested this beta with the game itself on the PS5's own storage. You ne
 </details>
 
 <details>
-<summary><b>Firmware 13.x</b></summary>
+<summary><b>Firmware 13.x and 14.x</b></summary>
 
 <br>
 
-Before you copy the app: delete `env.txt` in the unzipped `PPSA98515` folder, copy `env-13x.txt` from the zip into that folder and rename it to `env.txt`. With the normal file, earlier builds ran out of memory and crashed on 13.x. This build isn't tested on 13.x.
+Before you copy the app: delete `env.txt` in the unzipped `PPSA98515` folder, copy `env-13x.txt` from the zip into that folder and rename it to `env.txt`. With the normal file, earlier builds ran out of memory and crashed on 13.x.
+
+On 14.x I'd try the same file, but I can't promise it works. You also need a jailbreak and ShadowMountPlus that work on your firmware.
+
+This build isn't tested on 13.x or 14.x. If you try it, please let us know how it goes.
 
 </details>
 
@@ -144,7 +148,7 @@ It writes a folder called `save-export` next to roms. Close the app and copy tha
 
 1. Is your game, keys, firmware or `save-export` inside the old `PPSA98515` folder? Move them out first. Then copy the old folder to your computer, as a backup. Don't keep a second copy on the drive.
 2. Delete it from the drive, then drag the new `PPSA98515` folder into homebrew. Do not copy the new one over the old one. Did you once copy the app to the PS5's own storage (`/data/homebrew`)? Then delete it there, put the new one in the same place, restart the PS5 and run your jailbreak and ShadowMountPlus again. Two copies get in each other's way.
-3. Use the new `env.txt`, not your old one (on firmware 13.x: the one made from `env-13x.txt`). If you added lines of your own to the old one, add only those. With an old `env.txt` there should be no setup: the game then starts and stutters like before, and the app doesn't tell you. I haven't tested that.
+3. Use the new `env.txt`, not your old one (on firmware 13.x or 14.x: the one made from `env-13x.txt`). If you added lines of your own to the old one, add only those. With an old `env.txt` there should be no setup: the game then starts and stutters like before, and the app doesn't tell you. I haven't tested that.
 4. Run your jailbreak and ShadowMountPlus, open the new app and go to Settings, then Video. Renderer should say Vulkan: this beta is made to start the game only with that. Resolution should say "1x (native)" and Frame generation should be off. That is how the app starts, but the alpha may have kept other choices. Then go on with step 5 of the install. If the app can't find your game, do steps 1 and 4 first.
 
 Your saves and the choices in the app's own menus are kept on the PS5, not in this folder.
@@ -175,7 +179,7 @@ It ran about 1 fps slower in earlier tests. I haven't tested it with this build.
 
 - `PPSA98515`: the app. The play settings are in `env.txt` inside it.
 - `shader_set`, a folder inside `PPSA98515`: our own list of the graphics the setup builds. Leave it there. The graphics themselves are made on your PS5, from your own game.
-- `env-13x.txt`: the settings for firmware 13.x. See "Firmware 13.x" above.
+- `env-13x.txt`: the settings for firmware 13.x, and the ones to try on 14.x. See "Firmware 13.x and 14.x" above.
 - LICENSE: GPL-3.0-or-later.
 - NOTICES.txt and THIRD_PARTY_NOTICES.md: the other projects in this build and their licences.
 
